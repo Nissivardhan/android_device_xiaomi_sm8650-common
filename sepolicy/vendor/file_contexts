@@ -102,3 +102,25 @@
 # Xiaomi thermal daemon
 /(vendor|system/vendor)/bin/mi_thermald     u:object_r:mi_thermald_exec:s0
 /data/vendor/thermal(/.*)?                  u:object_r:vendor_thermal_data_file:s0
+
+# MiuiCamera (product priv-app) loads these vendor camera-algo libs into its own
+# process via the sphal namespace; vendor_file is not app-readable -> relabel
+# same_process_hal_file (still vendor-readable via domain.te { domain -coredomain }).
+/odm/lib64/libmialgo.*\.so                 u:object_r:same_process_hal_file:s0
+/odm/lib64/libmialgoengine.*\.so           u:object_r:same_process_hal_file:s0
+/odm/lib64/libSNPE\.so                     u:object_r:same_process_hal_file:s0
+/odm/lib64/libSnpe.*\.so                   u:object_r:same_process_hal_file:s0
+/odm/lib64/libsnpe_config\.so              u:object_r:same_process_hal_file:s0
+/odm/lib64/libhta_hexagon_runtime_snpe\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libalNN.*\.so                   u:object_r:same_process_hal_file:s0
+/odm/lib64/libmiocr\.so                    u:object_r:same_process_hal_file:s0
+/odm/lib64/libocr_api\.so                  u:object_r:same_process_hal_file:s0
+/odm/lib64/libxmi_slow_motion_mein\.so     u:object_r:same_process_hal_file:s0
+/odm/lib64/lib.*_bokeh\.so                 u:object_r:same_process_hal_file:s0
+/odm/lib64/libc\+\+_shared\.so             u:object_r:same_process_hal_file:s0
+/odm/lib64/libarcsoft.*\.so                u:object_r:same_process_hal_file:s0
+/odm/lib64/libcom\.xiaomi\..*\.so          u:object_r:same_process_hal_file:s0
+/odm/lib64/libmiaio.*\.so                  u:object_r:same_process_hal_file:s0
+/odm/lib64/libcamlog\.so                   u:object_r:same_process_hal_file:s0
+/odm/lib64/libmpbase\.so                   u:object_r:same_process_hal_file:s0
+/odm/lib64/libomp\.so                      u:object_r:same_process_hal_file:s0

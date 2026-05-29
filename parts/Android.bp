@@ -6,6 +6,7 @@
 
 android_app {
     name: "XiaomiParts",
+    enabled: false,
     certificate: "platform",
     srcs: ["src/**/*.java"],
     platform_apis: true,
