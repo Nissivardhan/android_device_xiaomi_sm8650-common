@@ -47,6 +47,7 @@ AB_OTA_POSTINSTALL_CONFIG += \
     POSTINSTALL_OPTIONAL_vendor=true
 
 PRODUCT_PACKAGES += \
+    libui-34 \
     checkpoint_gc \
     otapreopt_script
 

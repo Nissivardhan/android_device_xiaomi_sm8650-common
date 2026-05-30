@@ -1,0 +1,32 @@
+# Extra perms MiuiCamera (com.android.camera, mapped to vendor_snapcam_app via
+# seapp_contexts) needs beyond QCOM's lean SnapdragonCamera baseline (snapcam.te).
+# AVC denials captured live on houji OS3.0.301. vendor_snapcam_app is a vendor
+# (non-coredomain) app_domain, so vendor files/props are reachable without the
+# treble or coredomain-vs-vendor-prop neverallows that blocked priv_app.
+
+# Network: MiuiCamera fires okhttp (analytics/cloud) right after launch. snapcam.te
+# has no net_domain, so the socket was SELinux-denied -> uncaught SecurityException
+# -> process died ~1-2s after open. priv_app (its old domain) was a net_domain; this
+# restores that.
+net_domain(vendor_snapcam_app)
+
+# /vendor/dsp FastRPC skel dir + files (vendor_xdsp_device read perms are already
+# granted in snapcam.te under userdebug_or_eng)
+allow vendor_snapcam_app adsprpcd_file:dir { getattr open read search };
+allow vendor_snapcam_app adsprpcd_file:file r_file_perms;
+
+# MiuiCamera background AIDL service lookup + radio service (network/SIM info)
+allow vendor_snapcam_app hal_aidlbgservice_service:service_manager find;
+allow vendor_snapcam_app radio_service:service_manager find;
+
+# PSI pressure-stall files (camera thread scheduling) — needs open, not just read
+allow vendor_snapcam_app proc_pressure_cpu:file { getattr open read };
+allow vendor_snapcam_app proc_pressure_io:file { getattr open read };
+allow vendor_snapcam_app proc_pressure_mem:file { getattr open read };
+
+# Vendor config props MiuiCamera reads at startup
+get_prop(vendor_snapcam_app, vendor_camera_sensor_prop)
+get_prop(vendor_snapcam_app, vendor_camera_p3enable_prop)
+get_prop(vendor_snapcam_app, vendor_displayfeature_prop)
+get_prop(vendor_snapcam_app, vendor_audio_prop)
+get_prop(vendor_snapcam_app, qemu_hw_prop)

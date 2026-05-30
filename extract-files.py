@@ -47,10 +47,23 @@ lib_fixups: lib_fixups_user_type = {
         'libmisr',
         'libagmmixer',
         'vendor.qti.hardware.display.composer3-V1-ndk',
+        'vendor.xiaomi.hardware.framecapturemanager-V1-ndk',
     ): lib_fixup_remove,
 }
 
 blob_fixups: blob_fixups_user_type = {
+    (
+        'vendor/lib64/hw/audio.primary.pineapple.so',
+        'vendor/lib64/libagm.so',
+        'vendor/lib64/libar-pal.so',
+        'vendor/lib64/libar-gsl_xiaomi.so',
+        'vendor/lib64/liblx-osal_xiaomi.so',
+        'vendor/lib64/libar-gpr_xiaomi.so',
+    ): blob_fixup()
+        .replace_needed('libaudioroute.so', 'libaudioroute-v34.so')
+        .replace_needed('libar-gpr.so', 'libar-gpr_xiaomi.so')
+        .replace_needed('libar-gsl.so', 'libar-gsl_xiaomi.so')
+        .replace_needed('liblx-osal.so', 'liblx-osal_xiaomi.so'),
     (
         'vendor/bin/hw/vendor.qti.media.c2@1.0-service',
         'vendor/bin/hw/vendor.dolby.media.c2@1.0-service',

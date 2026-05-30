@@ -1,0 +1,8 @@
+# MiuiCamera (com.android.camera) -> vendor_snapcam_app (Murali, 2026-05-30).
+# QCOM's camera-app domain is whitelisted for the Hexagon DSP char device
+# (vendor_xdsp_device, see device/qcom/.../sm8650/.../vendor/test/snapcam.te), so
+# MiuiCamera's in-process ML / bokeh / portrait / SAT algos get FastRPC access.
+# Being a *vendor* (non-core) domain it also sidesteps the treble "system can't
+# read /vendor files" neverallow that blocked the priv_app approach. Extra perms
+# MiuiCamera needs on top of the lean SnapdragonCamera baseline: vendor_snapcam_app.te
+user=_app isPrivApp=true name=com.android.camera domain=vendor_snapcam_app type=app_data_file levelFrom=all

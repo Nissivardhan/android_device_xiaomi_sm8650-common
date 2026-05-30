@@ -42,7 +42,7 @@ vendor/lib64/libvmmem.so
 vendor/lib64/hw/com.dsi.ant@1.0-impl.so
 
 # AGM
-vendor/lib64/libagm.so
+vendor/lib64/libagm.so;DISABLE_CHECKELF
 
 # Audio
 odm/etc/audio/silent-3sec.wav
@@ -56,14 +56,17 @@ vendor/etc/models/acd/environment.eai
 vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
-vendor/lib64/hw/audio.primary.pineapple.so
+vendor/lib64/hw/audio.primary.pineapple.so;DISABLE_CHECKELF
 vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so
 vendor/lib64/hw/gyro_fusion_interface.so
 vendor/lib64/libVoiceSdk.so
 vendor/lib64/lib_misound_asc.so
 vendor/lib64/libadm.so
 vendor/lib64/libarmemlog.so
-vendor/lib64/libar-pal.so
+vendor/lib64/libar-pal.so;DISABLE_CHECKELF
+vendor/lib64/libar-gsl.so:vendor/lib64/libar-gsl_xiaomi.so;FIX_SONAME;DISABLE_CHECKELF
+vendor/lib64/liblx-osal.so:vendor/lib64/liblx-osal_xiaomi.so;FIX_SONAME;DISABLE_CHECKELF
+vendor/lib64/libar-gpr.so:vendor/lib64/libar-gpr_xiaomi.so;FIX_SONAME;DISABLE_CHECKELF
 vendor/lib64/libaudio_log_utils.so
 vendor/lib64/libaudiocloudctrl.so
 vendor/lib64/libcapiv2svacnnvendor.so
@@ -465,7 +468,7 @@ vendor/etc/displayconfig/display_id_4630947256895775107.xml
 odm/etc/df_default.xml
 
 # Displayfeature (libs)
-odm/lib64/hw/displayfeature.default.so
+odm/lib64/hw/displayfeature.default.so;DISABLE_CHECKELF
 odm/lib64/libadaptivehdr.so
 odm/lib64/libbarrage.so
 odm/lib64/libcolortempmode.so
@@ -473,10 +476,10 @@ odm/lib64/libdisplaycount.so
 odm/lib64/libdisplaylog.so
 odm/lib64/libdither.so
 odm/lib64/libeyecare.so
-odm/lib64/libfcmintf.so
+odm/lib64/libfcmintf.so;DISABLE_CHECKELF
 odm/lib64/libflatmode.so
 odm/lib64/libfpsmonitor.so
-odm/lib64/libframecapturemanager.so
+odm/lib64/libframecapturemanager.so;DISABLE_CHECKELF
 odm/lib64/libhistprocess.so
 odm/lib64/libmi_dspp.so
 odm/lib64/libmi-stc-HW-modulate.so
@@ -624,6 +627,11 @@ vendor/lib64/vendor.qti.esepowermanager@1.0.so
 # Fingerprint
 vendor/etc/permissions/qti_fingerprint_interface.xml
 vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so
+odm/bin/hw/vendor.xiaomi.hardware.dtool1-service;DISABLE_CHECKELF
+odm/etc/init/vendor.xiaomi.hardware.dtool1.rc
+vendor/lib64/com.fingerprints.extension3-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.dtool1-V1-ndk.so
 odm/etc/vintf/manifest/fod-aidl.xml
 
 # FM
@@ -641,7 +649,6 @@ vendor/lib64/hw/libqtigatekeeper.so
 odm/bin/hw/android.hardware.gnss-aidl-service-qti
 odm/etc/init/android.hardware.gnss-aidl-service-qti.rc
 odm/etc/izat_device.conf
-odm/etc/vintf/manifest/gnss-default.xml
 odm/etc/vintf/manifest/vendor.qti.gnss-service.xml
 odm/lib64/android.hardware.gnss-aidl-impl-qti.so
 odm/lib64/vendor.qti.gnss-service.so
@@ -792,7 +799,7 @@ system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/l
 system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so
 system_ext/lib64/vendor.qti.ims.datachannelservice-V1-ndk.so
 system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so
-system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk
+system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
 system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat
@@ -1041,7 +1048,6 @@ odm/lib64/libQnnGpuNetRunExtensions.so
 odm/lib64/libQnnGpuProfilingReader.so
 odm/lib64/libQnnGpu.so
 odm/lib64/libQnnHtpNetRunExtensions.so
-odm/lib64/libQnnHtpPrepare.so
 odm/lib64/libQnnHtpProfilingReader.so
 odm/lib64/libQnnHtp.so
 odm/lib64/libQnnHtpV68CalculatorStub.so
@@ -1648,7 +1654,6 @@ vendor/lib64/vendor.qti.sla.service@1.0-impl.so
 vendor/lib64/vendor.qti.sla.service@1.0.so
 
 # Soter
-mi_ext/product/app/SoterService/SoterService.apk:product/app/SoterService/SoterService.apk
 vendor/bin/vendor.qti.hardware.soter-provision
 vendor/bin/hw/vendor.qti.hardware.soter-service
 vendor/etc/init/vendor.qti.hardware.soter-service.rc
