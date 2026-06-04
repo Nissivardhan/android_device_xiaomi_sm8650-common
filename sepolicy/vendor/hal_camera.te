@@ -65,3 +65,19 @@ allow hal_camera_default proc_stat:file r_file_perms;
 
 # Allow QSPM hal service accessing camera
 hal_client_domain(hal_camera_default, vendor_hal_qspmhal)
+
+# Xiaomi AON (always-on) camera service is hosted directly by the camera
+# provider (hal_camera_default), which registers
+# vendor.xiaomi.hardware.aon.IAlwaysOn/miaonservicehal. Give hal_camera_default
+# the aon server/client attributes so the existing add_service() and binder
+# rules in hal_camera_aon.te apply to it.
+typeattribute hal_camera_default hal_camera_aon_server;
+typeattribute hal_camera_default hal_camera_aon_client;
+
+# Allow the camera HAL to write Xiaomi MIEV events (/dev/miev).
+allow hal_camera_default vendor_miev_device:chr_file rw_file_perms;
+
+# Harmless path probing by the camera blobs into /data and /data/local/tmp.
+# Not required for the camera pipeline; silence instead of granting access.
+dontaudit hal_camera_default system_data_file:dir search;
+dontaudit hal_camera_default shell_data_file:dir search;
